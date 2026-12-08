@@ -1,0 +1,1290 @@
+/* Ride312 by RSquared Apps. Same layout system as the AirComm page, in Ride312's colours:
+   night navy, sky blue, and the 'L' line colours as a stripe. */
+
+:root {
+  color-scheme: dark;
+  --bg: #08101d;
+  --bg-deep: #04070d;
+  --panel: #0f1828;
+  --panel-hot: #12273d;
+  --text: #ffffff;
+  --cream: #f6f1ea;
+  --muted: rgba(255, 255, 255, 0.66);
+  --faint: rgba(255, 255, 255, 0.46);
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #6bc7ff;
+  --accent-strong: #93d8ff;
+  --accent-soft: rgba(107, 199, 255, 0.14);
+  --gold: #ffc73d;
+  --gold-soft: rgba(255, 199, 61, 0.14);
+  --ready: #33db6b;
+  --ready-soft: rgba(51, 219, 107, 0.14);
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+
+  /* 'L' line colours, plus Metra and bus blue */
+  --red: #c60c30;
+  --blue: #00a1de;
+  --brown: #62361b;
+  --green: #009b3a;
+  --orange: #f9461c;
+  --pink: #e27ea6;
+  --purple: #522398;
+  --yellow: #f9e300;
+  --metra: #005cab;
+  --bus: #0085db;
+  --bike: #2bb3a3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(107, 199, 255, 0.14), transparent 28rem) no-repeat,
+    linear-gradient(220deg, rgba(255, 199, 61, 0.06), transparent 24rem) no-repeat,
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 48%, #0a1220 100%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.site {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 56px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 20;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #06101c;
+  font-weight: 850;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Navigation */
+
+.nav {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 28px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(8, 16, 29, 0.82);
+  backdrop-filter: blur(18px);
+}
+
+.nav-brand {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 800;
+}
+
+.nav-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-links a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.nav-links a:hover {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.nav-links a.nav-download {
+  background: var(--accent);
+  color: #06101c;
+}
+
+.nav-links a.nav-download:hover {
+  border-color: transparent;
+  background: var(--accent-strong);
+  color: #06101c;
+}
+
+/* Type */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 760px;
+  font-size: clamp(2.8rem, 6vw, 4.7rem);
+}
+
+h2 {
+  max-width: 780px;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+}
+
+h3 {
+  font-size: 1.16rem;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+ul {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  color: var(--muted);
+}
+
+li + li {
+  margin-top: 8px;
+}
+
+/* Sections */
+
+.hero,
+.screens,
+.intro-grid,
+.showcase,
+.workflow,
+.pricing,
+.independent,
+.legal {
+  margin: 28px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+  min-height: calc(100vh - 112px);
+  padding: clamp(32px, 5vw, 60px);
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, var(--red) 0 12.5%, var(--blue) 0 25%, var(--brown) 0 37.5%, var(--green) 0 50%, var(--orange) 0 62.5%, var(--pink) 0 75%, var(--purple) 0 87.5%, var(--yellow) 0) top / 100% 4px no-repeat,
+    radial-gradient(ellipse 60% 70% at 78% 52%, rgba(107, 199, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 8% 100%, rgba(255, 199, 61, 0.08), transparent 70%),
+    linear-gradient(150deg, #0d1a2e 0%, #0a1424 52%, #060c17 100%);
+}
+
+/* Chicago street grid, fading out toward the edges */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 65% at 72% 50%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 55% 65% at 72% 50%, #000 20%, transparent 75%);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 4.6vw, 3.7rem);
+}
+
+.h1-glow {
+  background: linear-gradient(180deg, #ffffff 35%, #bfe6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Product images: Apple's official iPhone 17 Pro and Apple Watch Ultra frames, shown whole and as is
+   (no tilt, crop, shadow or overlap). When both appear together the watch column is 0.676 of the phone
+   column, which keeps the two at their real relative size. */
+
+.device img {
+  width: 100%;
+  height: auto;
+}
+
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.676fr);
+  grid-template-areas:
+    "phone side"
+    "note note";
+  column-gap: clamp(12px, 2vw, 24px);
+  align-items: end;
+}
+
+.hero-stage .device-phone {
+  grid-area: phone;
+}
+
+.stage-side {
+  grid-area: side;
+  display: grid;
+  align-content: end;
+}
+
+.stage-note {
+  grid-area: note;
+  margin-top: 16px;
+  color: var(--faint);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.eyebrow,
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0 0 16px;
+  padding: 5px 10px;
+  border: 1px solid rgba(107, 199, 255, 0.28);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.line-stripe {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  width: min(320px, 70%);
+  height: 6px;
+  margin: 22px 0 0;
+}
+
+.line-stripe span {
+  border-radius: 999px;
+}
+
+.line-stripe span:nth-child(1) { background: var(--red); }
+.line-stripe span:nth-child(2) { background: var(--blue); }
+.line-stripe span:nth-child(3) { background: var(--brown); }
+.line-stripe span:nth-child(4) { background: var(--green); }
+.line-stripe span:nth-child(5) { background: var(--orange); }
+.line-stripe span:nth-child(6) { background: var(--pink); }
+.line-stripe span:nth-child(7) { background: var(--purple); }
+.line-stripe span:nth-child(8) { background: var(--yellow); }
+
+.hero-sub {
+  max-width: 640px;
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hero-sub span {
+  display: block;
+}
+
+.hero-lede {
+  max-width: 650px;
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.eyebrow.area-only {
+  gap: 6px;
+  text-transform: none;
+}
+
+.eyebrow.area-only svg {
+  width: 15px;
+  height: 15px;
+}
+
+.area-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero-tags .eyebrow {
+  margin: 0;
+}
+
+/* Not uppercased: it names the App Store, which Apple asks be set as "App Store". */
+.availability {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 199, 61, 0.34);
+  border-radius: 8px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 850;
+}
+
+.availability::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 199, 61, 0.2);
+}
+
+.availability.is-live {
+  border-color: rgba(51, 219, 107, 0.32);
+  background: var(--ready-soft);
+  color: #6fe89a;
+}
+
+.availability.is-live::before {
+  background: var(--ready);
+  box-shadow: 0 0 0 3px rgba(51, 219, 107, 0.2);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 850;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #06101c;
+}
+
+.button.secondary {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+/* Apple's badge: unmodified artwork, at least 40 px tall, clear space of a quarter of its height. */
+.store-badge {
+  display: inline-block;
+  padding: 10px;
+}
+
+.store-badge img {
+  height: 48px;
+  width: auto;
+}
+
+.compatibility-note {
+  max-width: 540px;
+  margin-top: 22px;
+  color: var(--faint);
+  font-size: 0.95rem;
+}
+
+/* Features */
+
+.screens,
+.intro-grid,
+.showcase,
+.workflow,
+.pricing,
+.independent,
+.legal {
+  padding: clamp(28px, 5vw, 56px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025));
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(28px, 5vw, 52px);
+}
+
+.lede {
+  max-width: 640px;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 1.1rem;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.stat-row div {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-row strong,
+.stat-row span {
+  display: block;
+}
+
+.stat-row strong {
+  color: var(--text);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.1;
+}
+
+.stat-row span {
+  margin-top: 4px;
+  color: var(--faint);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.feature-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature-card,
+.compat-grid article,
+.steps article,
+.plan {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.feature-card h3,
+.compat-grid h3,
+.steps h3,
+.legal h3 {
+  margin-top: 14px;
+}
+
+.feature-card p,
+.compat-grid p,
+.steps p {
+  margin-top: 9px;
+  font-size: 0.95rem;
+}
+
+.feature-mark {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.feature-mark svg {
+  width: 26px;
+  height: 26px;
+}
+
+.feature-mark.gold {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.feature-mark.green {
+  background: var(--ready-soft);
+  color: var(--ready);
+}
+
+/* Modes */
+
+.section-heading {
+  max-width: 790px;
+}
+
+.section-heading p {
+  margin-top: 16px;
+  font-size: 1.08rem;
+}
+
+.compat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.compat-grid article {
+  border-top-width: 4px;
+}
+
+.compat-grid .mode-l { border-top-color: var(--red); }
+.compat-grid .mode-bus { border-top-color: var(--bus); }
+.compat-grid .mode-metra { border-top-color: var(--metra); }
+.compat-grid .mode-divvy { border-top-color: var(--bike); }
+
+.mode-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.mode-chips span {
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 850;
+}
+
+/* How it works */
+
+.workflow {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(24px, 5vw, 52px);
+  align-items: start;
+}
+
+.workflow-copy p {
+  margin-top: 16px;
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+}
+
+.steps article {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  column-gap: 16px;
+  align-items: start;
+}
+
+.steps span {
+  grid-row: span 2;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--panel-hot);
+  color: var(--accent-strong);
+  font-weight: 900;
+}
+
+.steps h3 {
+  margin-top: 4px;
+}
+
+/* Pricing */
+
+.pricing .plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 760px;
+  margin-top: 30px;
+}
+
+.plan {
+  position: relative;
+}
+
+.plan.best {
+  border-color: rgba(107, 199, 255, 0.5);
+  background: linear-gradient(160deg, rgba(107, 199, 255, 0.12), rgba(255, 255, 255, 0.04));
+}
+
+.plan h3 {
+  font-size: 1.05rem;
+}
+
+.plan .price {
+  margin-top: 10px;
+  color: var(--text);
+  font-size: 2.3rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.plan .price small {
+  color: var(--faint);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.plan p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+.save {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1b1405;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.trial {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 24px;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.fine-print {
+  max-width: 900px;
+  margin-top: 22px;
+  color: var(--faint);
+  font-size: 0.86rem;
+}
+
+.fine-print + .fine-print {
+  margin-top: 10px;
+}
+
+/* Independent app + data note */
+
+.independent {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(24px, 5vw, 52px);
+  align-items: start;
+}
+
+.independent p + p {
+  margin-top: 14px;
+}
+
+.independent .data-list {
+  display: grid;
+  gap: 12px;
+}
+
+.independent .data-list div {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.independent .data-list strong {
+  display: block;
+  color: var(--text);
+}
+
+.independent .data-list span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Legal, privacy, support */
+
+.legal {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.legal p {
+  max-width: 900px;
+  margin-top: 14px;
+}
+
+.legal ul {
+  max-width: 900px;
+}
+
+.legal h3 {
+  color: var(--accent-strong);
+}
+
+.legal a {
+  color: var(--accent-strong);
+  font-weight: 850;
+}
+
+.legal .effective {
+  color: var(--faint);
+  font-size: 0.92rem;
+}
+
+.faq {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+  margin-top: 18px;
+}
+
+.faq details {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.faq summary {
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.faq details p {
+  margin-top: 10px;
+}
+
+.contact-card {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 18px;
+  padding: 16px 20px;
+  border: 1px solid rgba(107, 199, 255, 0.3);
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.contact-card strong {
+  color: var(--text);
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0 0;
+  color: var(--faint);
+  text-align: left;
+}
+
+.footer img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.footer strong {
+  display: block;
+  color: var(--text);
+}
+
+.footer p {
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: var(--accent-strong);
+  font-weight: 750;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer .trademark-note {
+  max-width: 680px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 920px) {
+  .hero,
+  .intro-grid,
+  .workflow,
+  .independent {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-stage {
+    width: min(560px, 100%);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .site {
+    width: min(100% - 22px, 1120px);
+    padding-top: 12px;
+  }
+
+  .nav {
+    position: static;
+  }
+
+  .hero,
+  .screens,
+  .intro-grid,
+  .showcase,
+  .workflow,
+  .pricing,
+  .independent,
+  .legal {
+    margin: 18px 0;
+    padding: 22px;
+  }
+
+  .nav-links {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding-bottom: 2px;
+  }
+
+  .nav-links a {
+    min-width: 0;
+    padding: 7px 4px;
+    font-size: 0.82rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-lede {
+    font-size: 1.03rem;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .compatibility-note {
+    margin-top: 18px;
+    font-size: 0.88rem;
+  }
+
+  .stat-row,
+  .feature-stack,
+  .pricing .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .steps article {
+    grid-template-columns: 1fr;
+  }
+
+  .steps span {
+    grid-row: auto;
+  }
+
+  .footer {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
+
+/* Section fine-tuning */
+
+.independent h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+}
+
+.independent h2 + p {
+  margin-top: 16px;
+}
+
+.fine-print a {
+  color: var(--accent-strong);
+  font-weight: 750;
+}
+
+@media (min-width: 921px) {
+  .feature-lede {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+  }
+}
+
+.contact-card + h3 {
+  margin-top: 30px;
+}
+
+.footer {
+  align-items: flex-start;
+}
+
+/* Real screens */
+
+figure {
+  margin: 0;
+}
+
+.spot {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 6vw, 76px);
+  align-items: center;
+  margin-top: clamp(32px, 5vw, 56px);
+  padding: clamp(26px, 4.5vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 55% 60% at 22% 50%, rgba(160, 92, 50, 0.3), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+.spot-reverse {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  background:
+    radial-gradient(ellipse 55% 60% at 78% 50%, rgba(51, 219, 107, 0.2), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+.spot-device {
+  justify-self: center;
+  width: 100%;
+}
+
+.spot .device-phone {
+  max-width: 320px;
+}
+
+.device-watch-solo {
+  max-width: 270px;
+}
+
+.spot-kicker {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 13px 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.spot-kicker svg {
+  width: 17px;
+  height: 17px;
+}
+
+.spot-kicker.brown {
+  background: rgba(160, 92, 50, 0.3);
+  color: #f6cba8;
+}
+
+.spot-kicker.green {
+  background: var(--ready-soft);
+  color: #74eaa0;
+}
+
+.spot h3 {
+  margin-top: 18px;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  line-height: 1.06;
+}
+
+.spot-copy > p {
+  max-width: 520px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 1.08rem;
+}
+
+.ticks,
+.watch-list {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticks li + li,
+.watch-list li + li {
+  margin-top: 0;
+}
+
+.ticks li {
+  position: relative;
+  padding-left: 34px;
+  color: var(--muted);
+}
+
+.ticks li::before {
+  content: "\2713";
+  position: absolute;
+  top: 1px;
+  left: 0;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.ticks b,
+.watch-list b {
+  color: #fff;
+}
+
+.watch-list {
+  counter-reset: page;
+}
+
+.watch-list li {
+  position: relative;
+  padding: 12px 0 0 42px;
+  border-top: 1px solid var(--line);
+  counter-increment: page;
+}
+
+.watch-list li::before {
+  content: counter(page);
+  position: absolute;
+  top: 12px;
+  left: 0;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ready-soft);
+  color: var(--ready);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.watch-list b,
+.watch-list span {
+  display: block;
+}
+
+.watch-list span {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 920px) {
+  .spot,
+  .spot-reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .spot-reverse .spot-device {
+    order: -1;
+  }
+
+  .spot .device-phone {
+    max-width: 290px;
+  }
+
+  .device-watch-solo {
+    max-width: 230px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-stage {
+    grid-template-areas:
+      "phone watch"
+      "note note";
+    width: auto;
+    column-gap: 8px;
+    margin: 0 -12px;
+  }
+
+  .hero {
+    padding-inline: 16px;
+  }
+
+  .stage-side {
+    display: contents;
+  }
+
+  .hero-stage .device-watch {
+    grid-area: watch;
+    align-self: end;
+  }
+
+  .spot {
+    padding: 22px;
+    border-radius: 20px;
+  }
+}
+
+/* A trip, leg by leg */
+
+.trip-strip {
+  display: flex;
+  gap: 6px;
+  margin-top: 30px;
+}
+
+.trip-strip .leg {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 850;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.trip-strip .leg span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trip-strip .leg svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.trip-strip .walk {
+  border: 1px dashed rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+}
+
+.trip-strip .bike {
+  background: var(--bike);
+}
+
+.trip-strip .brown {
+  background: var(--brown);
+}
+
+.trip-note {
+  margin-top: 12px;
+  color: var(--faint);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .trip-strip {
+    flex-direction: column;
+  }
+
+  .trip-strip .leg {
+    flex: none !important;
+  }
+}
