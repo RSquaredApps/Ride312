@@ -26,6 +26,8 @@ Rules followed for the frames (Apple's marketing guidelines): each device shown 
 2. In the repository: Settings › Pages › Build and deployment › Deploy from a branch › `main` / root.
 3. The site will be at `https://rsquaredapps.github.io/Ride312/`.
 
+To update the live site from the GitHub website: open the repository, choose Add file › Upload files, drag in `index.html`, `styles.css`, `README.md` and the `assets` folder, and commit. Uploading replaces files with the same name. If the repository still has `assets/screen-ride.jpg`, `assets/screen-map.jpg` or `assets/screen-watch.png` from the first version, delete them there; the page no longer uses them. Don't upload `.DS_Store` (a hidden Finder file). Changes show up within a few minutes; shared-link previews can take longer to refresh.
+
 ## App Store Connect URLs
 
 - Marketing URL: `https://rsquaredapps.github.io/Ride312/`
@@ -44,9 +46,11 @@ The App Privacy answers in App Store Connect should be "Data Not Collected", whi
 
 ## When Ride312 is live on the App Store
 
+Ride312's App Store page will be https://apps.apple.com/us/app/ride312/id6835927120 (Apple ID 6835927120, already filled in below). It only works once Apple approves and releases the app.
+
 Search `index.html` for `LAUNCH:`. There are five spots:
 
-1. The Smart App Banner `<meta name="apple-itunes-app">` in `<head>`: uncomment it and put in the app's numeric Apple ID.
+1. The Smart App Banner `<meta name="apple-itunes-app">` in `<head>`: uncomment it.
 2. The nav button: point it at the App Store page and change the text to "App Store".
 3. The "Coming soon to the App Store" tag: swap in the "Now available on the App Store" link.
 4. The first hero button: swap in Apple's "Download on the App Store" badge.
@@ -54,7 +58,7 @@ Search `index.html` for `LAUNCH:`. There are five spots:
 
 For the badge, download the black "Download on the App Store" artwork from Apple's marketing resources (linked from https://developer.apple.com/app-store/marketing/guidelines/) and save it as `assets/app-store-badge.svg`. Don't change its artwork or colors, keep it at least 40 px tall, and use only one badge on the page.
 
-In the app, also fill in `Legal.appStoreID` (and, if you'd like the paywall to open this page, `Legal.privacyURL`) in `ChiBound/Services/Subscription.swift`.
+In the app, `Legal.privacyURL` in `ChiBound/Services/Subscription.swift` can be set to this page's privacy policy if you'd like the paywall to open it instead of the in-app copy.
 
 ## Why the page is worded the way it is
 
@@ -62,7 +66,7 @@ In the app, also fill in `Legal.appStoreID` (and, if you'd like the paywall to o
 - **CTA Developer License Agreement.** The page doesn't use CTA logos or suggest any affiliation, sponsorship or endorsement; CTA names are used only to describe the data.
 - **Metra data licence.** The page states that Ride312 is not sponsored, affiliated with or operated by Metra, and makes no claim that times are accurate, complete or timely. Times are described as predictions and estimates throughout.
 - **Divvy / Lyft.** No logos, no implied affiliation.
-- **Subscriptions.** Prices, the 7-day free trial, auto-renewal, the 24-hour cancellation window and where to cancel are stated in full. Promo codes are not published on the site.
+- **Subscriptions.** Prices, the 7-day free trial, auto-renewal, the 24-hour cancellation window and where to cancel are stated in full. The app has no promo-code entry and no trial reminder.
 
 ## Keep in sync with the app
 
