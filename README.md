@@ -44,25 +44,17 @@ Privacy Policy: https://rsquaredapps.github.io/Ride312/#privacy-policy
 
 The App Privacy answers in App Store Connect should be "Data Not Collected", which matches this policy and the app's privacy manifest.
 
-## When Ride312 is live on the App Store
+## App Store
 
-Ride312's App Store page will be https://apps.apple.com/us/app/ride312/id6835927120 (Apple ID 6835927120, already filled in below). It only works once Apple approves and releases the app.
+Ride312 is live: https://apps.apple.com/app/ride312/id6835927120 (Apple ID 6835927120, U.S. App Store only).
 
-Search `index.html` for `LAUNCH:`. There are five spots:
+The page links to it from the nav ("Download"), the "Now available on the App Store" tag and the hero badge, the pricing section ("Start your free trial on the App Store") and the footer. Safari on iPhone also shows Apple's Smart App Banner (`<meta name="apple-itunes-app">` in `<head>`).
 
-1. The Smart App Banner `<meta name="apple-itunes-app">` in `<head>`: uncomment it.
-2. The nav button: point it at the App Store page and change the text to "App Store".
-3. The "Coming soon to the App Store" tag: swap in the "Now available on the App Store" link.
-4. The first hero button: swap in Apple's "Download on the App Store" badge.
-5. The footer line: swap in the "Download Ride312 on the App Store" link.
-
-For the badge, download the black "Download on the App Store" artwork from Apple's marketing resources (linked from https://developer.apple.com/app-store/marketing/guidelines/) and save it as `assets/app-store-badge.svg`. Don't change its artwork or colors, keep it at least 40 px tall, and use only one badge on the page.
-
-In the app, `Legal.privacyURL` in `ChiBound/Services/Subscription.swift` can be set to this page's privacy policy if you'd like the paywall to open it instead of the in-app copy.
+The hero badge is Apple's official "Download on the App Store" badge (black, English), served by Apple's App Store Marketing Tools (https://toolbox.marketingtools.apple.com) exactly as its embed code does, so the artwork is never altered. It's the only badge on the page, shown 52 px tall with clear space around it. If you'd rather host the file yourself, use "Download Badges" on that page, save the black SVG as `assets/app-store-badge.svg` and point the `<img>` at it.
 
 ## Why the page is worded the way it is
 
-- **Apple marketing guidelines.** No App Store badge until the app is available (Apple's badge licence covers apps available on the App Store), so the page says "Coming soon to the App Store" in plain text. No drawings or renderings of iPhone or Apple Watch: devices appear only in Apple's official Product Bezels (see Assets above), with Ride312's real screens and a note that times are examples. Apple product names are used in singular form, never in all capitals, "Apple Watch" without "the", and without puns on "watch" or "time". The footer carries Apple's trademark credit line.
+- **Apple marketing guidelines.** Apple's unaltered black "Download on the App Store" badge, used once, now that the app is available. No drawings or renderings of iPhone or Apple Watch: devices appear only in Apple's official Product Bezels (see Assets above), with Ride312's real screens and a note that times are examples. Apple product names are used in singular form, never in all capitals, "Apple Watch" without "the", and without puns on "watch" or "time". The footer carries Apple's trademark credit line.
 - **CTA Developer License Agreement.** The page doesn't use CTA logos or suggest any affiliation, sponsorship or endorsement; CTA names are used only to describe the data.
 - **Metra data licence.** The page states that Ride312 is not sponsored, affiliated with or operated by Metra, and makes no claim that times are accurate, complete or timely. Times are described as predictions and estimates throughout.
 - **Divvy / Lyft.** No logos, no implied affiliation.

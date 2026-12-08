@@ -453,12 +453,18 @@ li + li {
 /* Apple's badge: unmodified artwork, at least 40 px tall, clear space of a quarter of its height. */
 .store-badge {
   display: inline-block;
-  padding: 10px;
+  margin: -12px 0;
+  padding: 12px;
 }
 
 .store-badge img {
-  height: 48px;
+  display: block;
   width: auto;
+  height: 52px;
+}
+
+.plan-cta {
+  margin-top: 18px;
 }
 
 .compatibility-note {
